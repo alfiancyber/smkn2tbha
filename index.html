@@ -40,12 +40,27 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            position: relative;
+            overflow: hidden;
         }
 
         .kartu-bidang:hover {
             transform: translateY(-12px);
             box-shadow: 0 30px 60px -12px rgba(0,0,0,0.08);
             border-color: #3b82f6;
+        }
+
+        /* Dekorasi latar belakang kartu agar tidak polos */
+        .kartu-bidang::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
         }
 
         .nav-link {
@@ -66,6 +81,8 @@
             justify-content: center;
             margin-bottom: 1.5rem;
             transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
         }
 
         /* Efek Gradient Text */
@@ -222,111 +239,111 @@
 
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- 1. TKJ -->
-                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group">
-                    <div>
-                        <div class="icon-box bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white">
+                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group shadow-sm border-l-4 border-l-blue-600">
+                    <div class="relative z-10">
+                        <div class="icon-box bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white shadow-inner">
                             <i class="fas fa-network-wired text-xl"></i>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">TKJ</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Teknik Komputer & Jaringan. Fokus pada administrasi server, keamanan siber, dan infrastruktur cloud Computing.</p>
+                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">Teknik Komputer & Jaringan</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Mencetak tenaga ahli dalam mengelola infrastruktur jaringan, perakitan komputer, hingga optimasi sistem operasi server dan keamanan siber tingkat lanjut.</p>
                     </div>
-                    <span class="text-[10px] font-black text-blue-600 uppercase tracking-widest border-t pt-5 block border-slate-100">IT & Networking</span>
+                    <span class="text-[10px] font-black text-blue-600 uppercase tracking-widest border-t pt-5 block border-slate-100">IT & Cloud Ecosystem</span>
                 </div>
 
                 <!-- 2. DPIB -->
-                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group border-t-4 border-t-indigo-500">
-                    <div>
-                        <div class="icon-box bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white">
+                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group shadow-sm border-l-4 border-l-indigo-500">
+                    <div class="relative z-10">
+                        <div class="icon-box bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white shadow-inner">
                             <i class="fas fa-drafting-compass text-xl"></i>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">DPIB</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Desain Pemodelan & Informasi Bangunan. Ahli desain arsitektur digital dan manajemen konstruksi gedung modern.</p>
+                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">Desain Pemodelan & Bangunan</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Mempelajari seni perancangan bangunan menggunakan teknologi BIM (Building Information Modeling) dan AutoCAD untuk menciptakan arsitektur yang presisi.</p>
                     </div>
-                    <span class="text-[10px] font-black text-indigo-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Architecture Design</span>
+                    <span class="text-[10px] font-black text-indigo-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Smart City Architecture</span>
                 </div>
 
                 <!-- 3. TBSM -->
-                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group border-t-4 border-t-orange-500">
-                    <div>
-                        <div class="icon-box bg-orange-50 text-orange-600 group-hover:bg-orange-600 group-hover:text-white">
+                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group shadow-sm border-l-4 border-l-orange-500">
+                    <div class="relative z-10">
+                        <div class="icon-box bg-orange-50 text-orange-600 group-hover:bg-orange-600 group-hover:text-white shadow-inner">
                             <i class="fas fa-motorcycle text-xl"></i>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">TBSM</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Teknik Sepeda Motor. Spesialis teknologi mesin injeksi, sistem kelistrikan, dan servis kendaraan roda dua masa depan.</p>
+                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">Teknik Bisnis Sepeda Motor</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Fokus pada penguasaan teknik mesin kendaraan roda dua, sistem injeksi elektronik, dan manajemen bengkel profesional standar industri.</p>
                     </div>
-                    <span class="text-[10px] font-black text-orange-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Motorcycle Tech</span>
+                    <span class="text-[10px] font-black text-orange-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Advanced Engine Tech</span>
                 </div>
 
                 <!-- 4. KRIYA -->
-                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group border-t-4 border-t-pink-500">
-                    <div>
-                        <div class="icon-box bg-pink-50 text-pink-600 group-hover:bg-pink-600 group-hover:text-white">
+                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group shadow-sm border-l-4 border-l-pink-500">
+                    <div class="relative z-10">
+                        <div class="icon-box bg-pink-50 text-pink-600 group-hover:bg-pink-600 group-hover:text-white shadow-inner">
                             <i class="fas fa-palette text-xl"></i>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">KRIYA KREATIF</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Mengembangkan produk seni bernilai tinggi berbasis kayu, logam, tekstil, dan kriya kulit dengan sentuhan modern.</p>
+                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">Kriya Kreatif Batik & Tekstil</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Memadukan warisan budaya dengan desain modern. Mempelajari teknik membatik, desain tekstil digital, dan kewirausahaan produk seni kreatif.</p>
                     </div>
-                    <span class="text-[10px] font-black text-pink-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Creative Arts</span>
+                    <span class="text-[10px] font-black text-pink-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Artistic Entrepreneur</span>
                 </div>
 
                 <!-- 5. TEB -->
-                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group border-t-4 border-t-yellow-400">
-                    <div>
-                        <div class="icon-box bg-yellow-50 text-yellow-600 group-hover:bg-yellow-500 group-hover:text-white">
+                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group shadow-sm border-l-4 border-l-yellow-400">
+                    <div class="relative z-10">
+                        <div class="icon-box bg-yellow-50 text-yellow-600 group-hover:bg-yellow-500 group-hover:text-white shadow-inner">
                             <i class="fas fa-solar-panel text-xl"></i>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">TEB</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Teknik Energi Terbarukan. Fokus pada inovasi tenaga surya, bayu, dan solusi energi ramah lingkungan global.</p>
+                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">Teknik Energi Terbarukan</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Mempelajari instalasi panel surya, turbin angin, dan sistem kelistrikan mandiri sebagai solusi energi berkelanjutan yang ramah lingkungan.</p>
                     </div>
-                    <span class="text-[10px] font-black text-yellow-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Green Energy</span>
+                    <span class="text-[10px] font-black text-yellow-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Renewable Energy</span>
                 </div>
 
                 <!-- 6. GEOMATIKA -->
-                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group border-t-4 border-t-emerald-500">
-                    <div>
-                        <div class="icon-box bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white">
+                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group shadow-sm border-l-4 border-l-emerald-500">
+                    <div class="relative z-10">
+                        <div class="icon-box bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white shadow-inner">
                             <i class="fas fa-globe-asia text-xl"></i>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">GEOMATIKA</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Pemetaan wilayah digital, survei tanah presisi tinggi, dan analisis Sistem Informasi Geografis (GIS).</p>
+                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">Geomatika & Spasial</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Mempelajari teknik pemetaan bumi, pengukuran tanah presisi menggunakan GPS satelit, dan pengolahan data geospasial untuk perencanaan wilayah.</p>
                     </div>
-                    <span class="text-[10px] font-black text-emerald-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Mapping & GIS</span>
+                    <span class="text-[10px] font-black text-emerald-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Spatial Intelligence</span>
                 </div>
 
                 <!-- 7. TKR -->
-                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group border-t-4 border-t-red-500">
-                    <div>
-                        <div class="icon-box bg-red-50 text-red-600 group-hover:bg-red-600 group-hover:text-white">
+                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group shadow-sm border-l-4 border-l-red-500">
+                    <div class="relative z-10">
+                        <div class="icon-box bg-red-50 text-red-600 group-hover:bg-red-600 group-hover:text-white shadow-inner">
                             <i class="fas fa-car text-xl"></i>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">TKR</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Teknik Kendaraan Ringan. Diagnosis mesin mobil, sistem transmisi otomatis, dan kelistrikan otomotif mutakhir.</p>
+                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">Teknik Kendaraan Ringan</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Eksplorasi mendalam tentang mesin mobil modern, sistem transmisi otomatis, hingga teknik perawatan chassis dan suspensi standar global.</p>
                     </div>
-                    <span class="text-[10px] font-black text-red-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Car Specialist</span>
+                    <span class="text-[10px] font-black text-red-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Automotive Engineering</span>
                 </div>
 
                 <!-- 8. TPM -->
-                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group border-t-4 border-t-slate-800">
-                    <div>
-                        <div class="icon-box bg-slate-100 text-slate-900 group-hover:bg-slate-900 group-hover:text-white">
+                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group shadow-sm border-l-4 border-l-slate-800">
+                    <div class="relative z-10">
+                        <div class="icon-box bg-slate-100 text-slate-900 group-hover:bg-slate-900 group-hover:text-white shadow-inner">
                             <i class="fas fa-tools text-xl"></i>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">TPM</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Teknik Permesinan. Produksi komponen industri presisi menggunakan teknologi bubut, frais, dan mesin CNC.</p>
+                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">Teknik Permesinan</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Pusat manufaktur yang mempelajari teknik pembubutan, frais, dan pengoperasian mesin CNC untuk memproduksi komponen industri berskala tinggi.</p>
                     </div>
-                    <span class="text-[10px] font-black text-slate-900 uppercase tracking-widest border-t pt-5 block border-slate-100">Machining Tech</span>
+                    <span class="text-[10px] font-black text-slate-900 uppercase tracking-widest border-t pt-5 block border-slate-100">Precision Manufacturing</span>
                 </div>
 
                 <!-- 9. ITL -->
-                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group border-t-4 border-t-amber-600">
-                    <div>
-                        <div class="icon-box bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white">
+                <div class="kartu-bidang bg-white p-10 rounded-[2.5rem] group shadow-sm border-l-4 border-l-amber-600">
+                    <div class="relative z-10">
+                        <div class="icon-box bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white shadow-inner">
                             <i class="fas fa-bolt text-xl"></i>
                         </div>
-                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">ITL</h3>
-                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Instalasi Tenaga Listrik. Pemasangan instalasi listrik industri kompleks dan kontrol otomasi berbasis PLC.</p>
+                        <h3 class="text-lg font-extrabold mb-4 uppercase tracking-tight text-slate-800">Instalasi Tenaga Listrik</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-8">Mempelajari perencanaan dan pemasangan instalasi listrik bangunan, kontrol motor listrik industri, serta sistem otomasi bangunan pintar.</p>
                     </div>
-                    <span class="text-[10px] font-black text-amber-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Power Automation</span>
+                    <span class="text-[10px] font-black text-amber-600 uppercase tracking-widest border-t pt-5 block border-slate-100">Industrial Electrical</span>
                 </div>
             </div>
         </div>
@@ -374,8 +391,3 @@
 
     <!-- Back to Top Button -->
     <a href="#beranda" class="fixed bottom-8 right-8 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center shadow-2xl z-[100] transition-transform hover:scale-110 active:scale-90">
-        <i class="fas fa-arrow-up"></i>
-    </a>
-
-</body>
-</html>
